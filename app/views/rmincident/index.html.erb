@@ -50,6 +50,7 @@
 <% end %>
 
 <%= render :partial => 'incident_list', locals: { incidents: @incident_entries } %>
+<%= render partial: "wkbase/board", locals: { page: "incidents" } %>
 
 <% if @incident_entries.present? %>
 	<span class="pagination"><%= pagination_links_full @entry_pages, @entry_count %></span>
