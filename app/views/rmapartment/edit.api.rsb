@@ -18,6 +18,9 @@ api.rm_apartment do
   api.parent_id parent_id || ''
   api.serial_number @inventoryItem&.serial_number || ''
   api.product_attribute_id @inventoryItem&.product_attribute_id || ''
+  api.array :product_attribute_ids do
+    (@inventoryItem&.variant_attributes || []).each { |attribute| api.id attribute.id }
+  end
   api.location_id @inventoryItem&.location_id || ''
   # Mirror web: the project field is hidden for apartments (showProjectField == false),
   # so don't send it to the mobile edit form either. Saving is unaffected -
@@ -33,7 +36,7 @@ api.rm_apartment do
           api.productItemID entry.id.blank? ? (entry.parent_product_item_id.blank? ? entry.inv_product_item_id : entry.parent_product_item_id) : entry.product_item_id
           api.apartment entry&.parent&.assetName
           api.bed entry&.assetName
-          api.attribute entry.id.blank? ? entry["product_attribute_name"] : (entry.product_attribute.blank? ? "" : entry.product_attribute.name)
+          api.attribute entry.id.blank? ? entry["product_attribute_name"] : entry.variant_attribute_names
           api.serial_number entry["serial_number"]
           api.rate ((entry.id.blank? ? entry.asset_currency : entry.asset_property.currency).to_s+" "+(entry.id.blank? ? entry["rate"] : entry.asset_property["rate"]).to_s+" "+(entry.id.blank? ? ratePerHash[entry["rate_per"]] : ratePerHash[entry.asset_property["rate_per"]]).to_s)
           api.loggable_asset checked_image entry.is_loggable?
@@ -52,6 +55,8 @@ api.headers do
   api.owner_type getAssetTypeHash(false).invert
   api.parent parentArray(controller.getItemType, true, false, nil, inventory_item_id)
   api.attribute getAttributeArr(controller.getItemType)
+  variant_product = @productItem&.product || WkProduct.getProducts(controller.getItemType).first
+  api.variant_groups((variant_product ? variant_product.attribute_groups.order(:name) : []).map { |group| { id: group.id, name: group.name, attributes: group.product_attributes.order(:name).map { |a| { value: a.id, label: a.name } } } })
   api.defaultLocation WkLocation.default_id_for
   # Leaf/final permitted locations only, like the web apartment edit form. The
   # current (or default) location is passed so it stays selectable even if it is

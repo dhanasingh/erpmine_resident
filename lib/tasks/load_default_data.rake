@@ -121,8 +121,12 @@ namespace :resident do
     category = WkProductCategory.find_or_create_by!(name: 'Resident')
     uom = WkMesureUnit.find_or_create_by!(name: 'Numbers', short_desc: 'No')
     attr = WkAttributeGroup.find_or_create_by!(name: 'Care level')
-    apartment = WkProduct.find_or_create_by!(name: 'Apartment', category_id: category.id, product_type: 'RA', uom_id: uom.id, attribute_group_id: attr.id)
-    bed = WkProduct.find_or_create_by!(name: 'Bed', category_id: category.id, product_type: 'RA', uom_id: uom.id, attribute_group_id: attr.id)
+    # Products link to attribute groups through wk_product_attr_groups (many groups per product).
+    ['Apartment', 'Bed'].each do |product_name|
+      product = WkProduct.find_or_initialize_by(name: product_name, category_id: category.id, product_type: 'RA', uom_id: uom.id)
+      product.attribute_groups = [attr] if product.attribute_groups.empty?
+      product.save!
+    end
 
     # --- Move out reason setup ---
     ['Relocation', 'Deceased', 'Financial reasons', 'Other'].each do |reason|

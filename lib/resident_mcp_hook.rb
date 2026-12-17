@@ -58,11 +58,11 @@ class ResidentMcpHook < Redmine::Hook::Listener
   ENDPOINTS = [
     # --- Apartments (rmapartment) ---------------------------------------
     ['list_apartments', :get, '/rmapartment/index.json',
-     'List apartments and the beds inside them, with attribute, serial number, rate and location. query: location_id, availability (A available, U occupied), offset, limit. A row with a blank bed is the apartment itself.'],
+     'List apartments and the beds inside them, with attributes (comma-separated when there are several), serial number, rate and location. query: location_id, availability (A available, U occupied), offset, limit. A row with a blank bed is the apartment itself.'],
     ['get_apartment', :get, '/rmapartment/edit.json',
-     'Get one apartment or bed with its rate, location, attribute and the beds under it. query: inventory_item_id, or parentId to start a new bed under that apartment.'],
+     'Get one apartment or bed with its rate, location, attributes (product_attribute_ids, plus variant_groups listing each attribute group and its choices) and the beds under it. query: inventory_item_id, or parentId to start a new bed under that apartment.'],
     ['create_apartment', :post, '/rmapartment/update.json',
-     'Create an apartment, or a bed inside one. body {"product_id", "uom_id", "asset_name", "product_attribute_id", "serial_number", "location_id", "rate", "rate_per", "owner_type", "currency", "parent_id", "available_quantity", "is_loggable", "notes"}. uom_id and available_quantity are required. Send rate_per as h, d, w, m, q, sa, or a (for example m for monthly), not as a label. parent_id is the apartment inventory_item_id for a bed; omit it for an apartment. Omit inventory_item_id to create. The response carries no id, so confirm with list_apartments.'],
+     'Create an apartment, or a bed inside one. body {"product_id", "uom_id", "asset_name", "product_attribute_ids": [ids], "serial_number", "location_id", "rate", "rate_per", "owner_type", "currency", "parent_id", "available_quantity", "is_loggable", "notes"}. uom_id and available_quantity are required. product_attribute_ids takes one attribute id per attribute group of the product (see variant_groups in get_apartment). Send rate_per as h, d, w, m, q, sa, or a (for example m for monthly), not as a label. parent_id is the apartment inventory_item_id for a bed; omit it for an apartment. Omit inventory_item_id to create. The response carries no id, so confirm with list_apartments.'],
     ['update_apartment', :post, '/rmapartment/update.json',
      'Update an apartment or bed. body {"inventory_item_id", "product_item_id", "asset_property_id", ...same fields and value rules as create_apartment}. Send product_id exactly as get_apartment returns it, or a duplicate product item is created. serial_number is only stored on create.'],
 
