@@ -28,7 +28,7 @@ class RmapartmentController < WkproductitemController
   include RmapartmentHelper
   include RmresidentHelper
 	include WkassetHelper
-	accept_api_auth :index, :edit, :update
+	accept_api_auth :index, :edit, :update, :variant_options
 
 	
   def newAsset
