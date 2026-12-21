@@ -39,6 +39,10 @@ class RmapartmentController < WkproductitemController
 		'RA'
 	end
 
+	def variantOptionsController
+		'rmapartment'
+	end
+
 	def showAssetProperties
 		true
 	end
