@@ -41,6 +41,7 @@ This Plugin has the following module:
 
 | **Resident** | **ERPmine** |
 |-------------|-------------|
+| 2.1.2 | 5.2|
 | 2.1.1 | 5.1.1, 5.1.2 |
 | 2.1 | 5.1 |
 | 2.0 | 5.0 |
@@ -51,11 +52,12 @@ This Plugin has the following module:
 | 1.1 | 4.8.4, 4.8.5 |
 | 1.0 | 4.8.3 |
 
-## Release Notes for v2.1.1
+## Release Notes for v2.1.2
 
 **Features**
 ```text
-- Added MCP tool support.
+- Added card style to list pages.
+- Added variants for apartments and beds.
 ```
 
 ## Customization:
