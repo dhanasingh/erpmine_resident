@@ -21,8 +21,8 @@ include RmapartmentHelper
     issues = Array.new
     allIssues = Issue.where(:project_id => controller.getDefultProject).to_a
       .sort_by { |i| [i.subject.to_s.downcase, i.id] }
-    issues << [ "", ""] if !Setting.plugin_redmine_wktime['wktime_allow_blank_issue'].blank? &&
-    Setting.plugin_redmine_wktime['wktime_allow_blank_issue'].to_i == 1
+    issues << [ "", ""] if !Setting.plugin_erpmine['wktime_allow_blank_issue'].blank? &&
+    Setting.plugin_erpmine['wktime_allow_blank_issue'].to_i == 1
     allIssues.each do |i|
       issues << [ i.to_s , i.id ]
     end

@@ -20,9 +20,9 @@
 <% end %>
 
 <h2><%= pageLbl %></h2>
-<%= javascript_include_tag 'index', :plugin => "redmine_wktime" %>
+<%= javascript_include_tag 'index', :plugin => "erpmine" %>
 <%= javascript_include_tag 'index', :plugin => "erpmine_resident" %>
- <%= javascript_include_tag 'accountproject', :plugin => "redmine_wktime" %>
+ <%= javascript_include_tag 'accountproject', :plugin => "erpmine" %>
 <script type="text/javascript"> 
 	locationUrl="<%= "#{url_for(:controller => 'rmresident', :action => 'locationApartments')}" %>";
 	bedUrl = "<%= "#{url_for(:controller => 'rmresident', :action => 'apartmentBeds')}" %>";

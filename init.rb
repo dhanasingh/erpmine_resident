@@ -11,3 +11,9 @@ Redmine::Plugin.register :erpmine_resident do
 
   settings(partial: 'resident_settings', default: {})
 end
+
+Redmine::MenuManager.map :wktime_menu do |menu|
+  menu.push :apartment, { controller: "rmresident", action: "get_resident_tabs" },
+    caption: :label_resident, after: :wklead,
+    if: Proc.new { Object.new.extend(RmresidentHelper).show_resident_menu }
+end
