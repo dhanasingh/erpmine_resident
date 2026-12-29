@@ -68,8 +68,8 @@ include WksurveyHelper
 
 		# Add Rent, Amenities Entries for next invoice cycle
 	def addUnbilledEntries(parentId, entryDate, quantity, parentType)
-		# invPeriod = getInvoiceFrequency #Setting.plugin_redmine_wktime['wktime_generate_invoice_period']
-		# invDay = getInvWeekStartDay #Setting.plugin_redmine_wktime['wktime_generate_invoice_day']
+		# invPeriod = getInvoiceFrequency #Setting.plugin_erpmine['wktime_generate_invoice_period']
+		# invDay = getInvWeekStartDay #Setting.plugin_erpmine['wktime_generate_invoice_day']
 		# invMonthDay = getMonthStartDay #should get from settings
 		# periodStart = invPeriod == 'W' ? invDay : invMonthDay
 		currentResident = getCurrentResident(parentId, entryDate, parentType)
@@ -140,7 +140,7 @@ include WksurveyHelper
 			rateHash = getIssueRateHash(issue)
 			invInterval[0] = service.start_date if  service.start_date > invInterval[0]
 			invInterval[1] = service.end_date if !service.end_date.blank? && service.end_date < invInterval[1]
-			# invDay = getInvWeekStartDay #Setting.plugin_redmine_wktime['wktime_generate_invoice_day']
+			# invDay = getInvWeekStartDay #Setting.plugin_erpmine['wktime_generate_invoice_day']
 			# invMonthDay = getMonthStartDay #should get from settings
 			# periodStart = rateHash['rate_per'] == 'W' ? invDay.to_i : invMonthDay
 			periodStart = getPeriodStart(rateHash['rate_per'])
@@ -193,7 +193,7 @@ include WksurveyHelper
 		sellPrice = currentMEntry.blank? ? assetProperty.rate: currentMEntry.selling_price
 		rentCurrency = currentMEntry.blank? ? assetProperty.currency : currentMEntry.currency
 		uomId = currentMEntry.blank? ? residingOn.uom_id : currentMEntry.uom_id
-		# invDay = getInvWeekStartDay #Setting.plugin_redmine_wktime['wktime_generate_invoice_day']
+		# invDay = getInvWeekStartDay #Setting.plugin_erpmine['wktime_generate_invoice_day']
 		# invMonthDay = getMonthStartDay #should get from settings
 		# periodStart = assetProperty.rate_per == 'W' ? invDay : invMonthDay
 		periodStart = getPeriodStart(assetProperty.rate_per)

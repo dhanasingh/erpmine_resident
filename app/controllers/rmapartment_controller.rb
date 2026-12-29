@@ -28,7 +28,7 @@ class RmapartmentController < WkproductitemController
   include RmapartmentHelper
   include RmresidentHelper
 	include WkassetHelper
-	accept_api_auth :index, :edit, :update
+	accept_api_auth :index, :edit, :update, :variant_options
 
 	
   def newAsset
@@ -37,6 +37,10 @@ class RmapartmentController < WkproductitemController
 
 	def getItemType
 		'RA'
+	end
+
+	def variantOptionsController
+		'rmapartment'
 	end
 
 	def showAssetProperties
@@ -70,7 +74,7 @@ class RmapartmentController < WkproductitemController
 	end
 
     def getIventoryListHeader
-		headerHash = { 'parent_name' => l(:label_apartment), 'asset_name' => l(:label_bed),   'product_attribute_name' => l(:label_attribute), 'serial_number' => l(:label_serial_number), 'rate' => l(:label_rate), "is_loggable" => l(:label_loggable_asset),  'location_name' => l(:field_location) }
+		headerHash = { 'parent_name' => l(:label_apartment), 'asset_name' => l(:label_bed),   'product_attribute_name' => l(:label_variants), 'serial_number' => l(:label_serial_number), 'rate' => l(:label_rate), "is_loggable" => l(:label_loggable_asset),  'location_name' => l(:field_location) }
 	end
 
 	def newcomponentLbl

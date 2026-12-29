@@ -50,6 +50,8 @@ get 'rmapartment/edit', :to => 'rmapartment#edit'
 
 get 'rmapartment/transfer', :to => 'rmapartment#transfer'
 
+get 'rmapartment/variant_options', :to => 'rmapartment#variant_options'
+
 post 'rmapartment/update', :to => 'rmapartment#update'
 
 delete 'rmapartment/destroy', :to => 'rmapartment#destroy'

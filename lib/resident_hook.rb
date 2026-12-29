@@ -404,18 +404,6 @@ class ResidentHook < Redmine::Hook::ViewListener
 		end
 	end
 
-	def wktime_menu_hook(context = {})
-		menu = context[:menu]
-		return unless menu.present?
-		menu.push :apartment,
-						{ controller: 'rmresident', action: 'get_resident_tabs' },
-						{ caption: :label_resident,
-							if: Proc.new {
-								Object.new.extend(RmresidentHelper).show_resident_menu
-							}
-						}
-	end
-
 	def survey_points(context = {})
 		points = Array.new
 		params = context[:params]
